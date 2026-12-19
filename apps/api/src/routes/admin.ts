@@ -33,7 +33,7 @@ adminRouter.get("/overview", async (_req, res) => {
 // ---- settings
 adminRouter.get("/settings", async (_req, res) => res.json({ settings: await getSettings(true), defaults: SETTING_DEFAULTS }));
 adminRouter.put("/settings", async (req, res) => {
-  const body = z.record(z.unknown()).parse(req.body);
+  const body = z.record(z.string(), z.unknown()).parse(req.body);
   for (const [k, v] of Object.entries(body)) { const err = validateSetting(k, v); if (err) { res.status(400).json({ error: err }); return; } }
   for (const [k, v] of Object.entries(body)) await setSetting(k as keyof Settings, v as never, actor(req));
   res.json({ settings: await getSettings(true) });
